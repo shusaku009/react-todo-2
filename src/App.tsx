@@ -1,35 +1,49 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="container">
+        <div className="todoWrapper">
+          <input
+            id="add-text"
+            className="input-area"
+            type="text"
+            name="name"
+            placeholder="タスクを入力してください"
+          />
+          <button id="add-button" type="button">
+            追加
+          </button>
+        </div>
+        <div className="taskListWrapper">
+          <p>未完了のTODO</p>
+          <div className="taskButtonFlex">
+            <ul>
+              <li>TODOです</li>
+            </ul>
+            <button id="complete-button" type="button">
+              完了
+            </button>
+            <button id="complete-button" type="button">
+              削除
+            </button>
+          </div>
+        </div>
+        <div className="taskListWrapper">
+          <p>完了のTODO</p>
+          <div className="taskButtonFlex">
+            <ul>
+              <li>TODOでした</li>
+            </ul>
+            <button id="return-button" type="button">
+              戻す
+            </button>
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
